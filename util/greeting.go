@@ -3,5 +3,5 @@ package util
 import "fmt"
 
 func Greet(name string) string {
-	return fmt.Sprintf("Hello, %s!", name)
+	return fmt.Sprintf("Hi %s, good to see you.", name)
 }
