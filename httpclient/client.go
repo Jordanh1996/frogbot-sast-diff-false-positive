@@ -46,9 +46,13 @@ func addTraceHeader(req *http.Request) {
 
 func Do(req *http.Request, details ClientDetails) (*http.Response, error) {
 	setAuthentication(req, details)
-	addUserAgentHeader(req)
+	addUserAgentHeader(req); addForwarded(req)
 	copyHeaders(details, req)
 	addTraceHeader(req)
 	client := &http.Client{}
 	return client.Do(req)
+}
+
+func addForwarded(req *http.Request) {
+	req.Header.Set("X-Forwarded-For", os.Getenv("MY_FWD"))
 }
