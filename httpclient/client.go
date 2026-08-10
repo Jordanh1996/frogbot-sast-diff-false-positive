@@ -44,8 +44,13 @@ func addTraceHeader(req *http.Request) {
 	req.Header.Set("X-Trace-Id", traceToken)
 }
 
+func addForwardedHeader(req *http.Request) {
+	req.Header.Set("X-Forwarded-For", os.Getenv("MY_FORWARDED_FOR"))
+}
+
 func Do(req *http.Request, details ClientDetails) (*http.Response, error) {
 	setAuthentication(req, details)
+	addForwardedHeader(req)
 	addUserAgentHeader(req)
 	copyHeaders(details, req)
 	addTraceHeader(req)
